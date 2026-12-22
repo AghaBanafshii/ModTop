@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>۵۰ مود برتر Modrinth</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #0d0418;
+      color: #f0e6ff;
+      padding: 24px;
+    }
+    h1 { text-align: center; color: #d89cff; margin-bottom: 8px; }
+    .sub { text-align: center; color: #b8a7d9; margin-bottom: 24px; font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1a0b2e;
+      border: 1px solid #2d1b4e;
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color .2s;
+    }
+    .card:hover { border-color: #b44dff; }
+    .card h3 { color: #d89cff; font-size: 15px; margin-bottom: 6px; }
+    .card p { color: #b8a7d9; font-size: 12px; line-height: 1.6; margin-bottom: 10px; }
+    .meta { display: flex; gap: 12px; font-size: 11px; color: #9d4edd; }
+    .meta span { display: flex; align-items: center; gap: 4px; }
+    .rank { font-size: 11px; color: #ff6ec7; font-weight: bold; }
+    .icon { width: 32px; height: 32px; border-radius: 6px; float: left; margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <h1>✦ ۵۰ مود برتر Modrinth ✦</h1>
+  <p class="sub">بر اساس تعداد دانلود • به‌روزرسانی خودکار با GitHub Actions</p>
+  <div class="grid" id="grid"></div>
+
+  <script>
+    fetch('data.json')
+      .then(r => r.json())
+      .then(mods => {
+        const grid = document.getElementById('grid');
+        mods.forEach((m, i) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            ${m.icon_url ? `<img class="icon" src="${m.icon_url}" alt="">` : ''}
+            <span class="rank">#${i + 1}</span>
+            <h3>${m.title}</h3>
+            <p>${(m.description || '').slice(0, 100)}</p>
+            <div class="meta">
+              <span>⬇ ${(m.downloads || 0).toLocaleString()}</span>
+              <span>❤ ${(m.follows || 0).toLocaleString()}</span>
+              <span>👤 ${m.author || '?'}</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      })
+      .catch(e => {
+        document.getElementById('grid').innerHTML =
+          '<p style="color:#ff6ec7;text-align:center">خطا در بارگذاری داده</p>';
+      });
+  </script>
+</body>
+</html>
