@@ -5,9 +5,10 @@ import urllib.parse
 from pathlib import Path
 
 API = "https://api.modrinth.com/v2"
-OUT = Path("down/data.json")
-MODS_DIR = Path("down/mods")
-MC_VERSION = "1.21.4"   # ← نسخه ماینکرفت مورد نظر
+OUT = Path("downloads/data.json")
+MODS_DIR = Path("downloads/mods")
+MC_VERSION = "1.20.1"
+RAW_BASE = "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods"
 
 def fetch_json(url, timeout=30):
     req = urllib.request.Request(
@@ -34,7 +35,6 @@ def download_file(url, dest, timeout=120):
     return dest
 
 def download_mod_jar(project_id, mods_dir):
-    """دانلود آخرین نسخه سازگار مود به صورت .jar"""
     try:
         versions = fetch_json(f"{API}/project/{project_id}/version")
         matched = [v for v in versions if MC_VERSION in v.get("game_versions", [])]
@@ -61,26 +61,17 @@ def fetch_top_mods(limit=50):
 
     mods = []
     for hit in data.get("hits", []):
-        mod = {
-            "title": hit.get("title", ""),
-            "description": hit.get("description", ""),
-            "slug": hit.get("slug", ""),
-            "downloads": hit.get("downloads", 0),
-            "follows": hit.get("follows", 0),
-            "icon_url": hit.get("icon_url", ""),
-            "project_id": hit.get("project_id", ""),
-            "author": hit.get("author", ""),
-            "categories": hit.get("categories", []),
-            "versions": hit.get("versions", []),
-            "jar_file": None,
-        }
-        jar = download_mod_jar(mod["project_id"], MODS_DIR)
+        title = hit.get("title", "")
+        project_id = hit.get("project_id", "")
+        jar = download_mod_jar(project_id, MODS_DIR)
         if jar:
-            mod["jar_file"] = jar
-            print(f"✅ {mod['title']} → {jar}")
+            mods.append({
+                "name": title,
+                "url": f"{RAW_BASE}/{jar}",
+            })
+            print(f"✅ {title} → {jar}")
         else:
-            print(f"⚠️ {mod['title']} → jar پیدا نشد")
-        mods.append(mod)
+            print(f"⚠️ {title} → jar پیدا نشد")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(mods, indent=2, ensure_ascii=False), encoding="utf-8")

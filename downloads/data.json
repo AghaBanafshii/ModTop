@@ -1,0 +1,198 @@
+[
+  {
+    "name": "Fabric API",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/fabric-api-0.92.13+1.20.1.jar"
+  },
+  {
+    "name": "Sodium",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/sodium-fabric-0.5.13+mc1.20.1.jar"
+  },
+  {
+    "name": "Iris Shaders",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/iris-1.7.6+mc1.20.1.jar"
+  },
+  {
+    "name": "Entity Culling",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/entityculling-forge-1.12.3-mc1.20.1.jar"
+  },
+  {
+    "name": "Cloth Config API",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/cloth-config-11.1.165-forge.jar"
+  },
+  {
+    "name": "FerriteCore",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/ferritecore-6.0.1-forge.jar"
+  },
+  {
+    "name": "Mod Menu",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/modmenu-7.2.2.jar"
+  },
+  {
+    "name": "Lithium",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/lithium-fabric-mc1.20.1-0.11.4.jar"
+  },
+  {
+    "name": "ImmediatelyFast",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/ImmediatelyFast-Forge-1.5.6+1.20.4.jar"
+  },
+  {
+    "name": "YetAnotherConfigLib (YACL)",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar"
+  },
+  {
+    "name": "Fabric Language Kotlin",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar"
+  },
+  {
+    "name": "Xaero's Minimap",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/xaerominimap-forge-1.20.1-26.6.0.jar"
+  },
+  {
+    "name": "[ETF] Entity Texture Features",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/entity_texture_features-7.2.11-1.20.1-fabric.jar"
+  },
+  {
+    "name": "VeinMiner",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/veinminer-paper-2.4.2.jar"
+  },
+  {
+    "name": "Architectury API",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/architectury-9.2.14-forge.jar"
+  },
+  {
+    "name": "Sodium Extra",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/sodium-extra-0.5.9+mc1.20.1.jar"
+  },
+  {
+    "name": "[EMF] Entity Model Features",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/entity_model_features-3.3.17-1.20.1-forge.jar"
+  },
+  {
+    "name": "Xaero's World Map",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/xaeroworldmap-forge-1.20.1-1.47.0.jar"
+  },
+  {
+    "name": "AppleSkin",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/appleskin-fabric-mc1.20.1-2.5.2.jar"
+  },
+  {
+    "name": "Not Enough Animations",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/notenoughanimations-forge-1.12.8-mc1.20.1.jar"
+  },
+  {
+    "name": "Reese's Sodium Options",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/reeses_sodium_options-1.7.2+mc1.20.1-build.101.jar"
+  },
+  {
+    "name": "Just Enough Items (JEI)",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/jei-1.20.1-fabric-15.75.0.244.jar"
+  },
+  {
+    "name": "3D Skin Layers",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/skinlayers3d-forge-1.12.0-mc1.20.1.jar"
+  },
+  {
+    "name": "ModernFix",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/modernfix-forge-5.28.14+mc1.20.1.jar"
+  },
+  {
+    "name": "Continuity",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/continuity-3.0.0+1.20.1.forge.jar"
+  },
+  {
+    "name": "Geckolib",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/geckolib-forge-1.20.1-4.8.6.jar"
+  },
+  {
+    "name": "Text Placeholder API",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/placeholder-api-2.1.4+1.20.1.jar"
+  },
+  {
+    "name": "Simple Voice Chat",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/voicechat-bukkit-2.6.28.jar"
+  },
+  {
+    "name": "More Culling",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/moreculling-1.20.1-0.24.6.jar"
+  },
+  {
+    "name": "Jade 🔍",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/Jade-1.20.1-Forge-11.13.4.jar"
+  },
+  {
+    "name": "Zoomify (Zoom)",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/zoomify-2.15.2+1.20.1.jar"
+  },
+  {
+    "name": "Dynamic FPS",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/dynamic-fps-3.11.4+minecraft-1.20.0-quilt.jar"
+  },
+  {
+    "name": "Forge Config API Port",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/ForgeConfigAPIPort-v8.0.3-1.20.1-Fabric.jar"
+  },
+  {
+    "name": "Collective",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/collective-1.20.1-9.7.jar"
+  },
+  {
+    "name": "FancyMenu",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/fancymenu_forge_3.11.2_MC_1.20.1.jar"
+  },
+  {
+    "name": "Puzzles Lib",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/PuzzlesLib-v8.1.36-1.20.1-Fabric.jar"
+  },
+  {
+    "name": "Konkrete",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/konkrete_fabric_1.8.1_MC_1.20.1.jar"
+  },
+  {
+    "name": "Mouse Tweaks",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/MouseTweaks-forge-mc1.20.1-2.25.1.jar"
+  },
+  {
+    "name": "Balm",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/balm-forge-1.20.1-7.3.44.jar"
+  },
+  {
+    "name": "LambDynamicLights - Dynamic Lights",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/lambdynamiclights-4.4.0+1.20.1.jar"
+  },
+  {
+    "name": "No Chat Reports",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/NoChatReports-FABRIC-MC1.20.1-v2.2.6.jar"
+  },
+  {
+    "name": "Sound Physics Remastered",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/sound-physics-remastered-fabric-1.20.1-1.5.1.jar"
+  },
+  {
+    "name": "CreativeCore",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/CreativeCore_FORGE_v2.12.44_mc1.20.1.jar"
+  },
+  {
+    "name": "Kotlin for Forge",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/kotlinforforge-4.13.0-all.jar"
+  },
+  {
+    "name": "Chat Heads",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/chat_heads-0.15.7-fabric-1.20.jar"
+  },
+  {
+    "name": "Melody",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/melody_fabric_1.0.4_MC_1.20.1-1.20.4.jar"
+  },
+  {
+    "name": "oωo (owo-lib)",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/owo-lib-0.11.2+1.20.jar"
+  },
+  {
+    "name": "BadOptimizations",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/BadOptimizations-3.0.1-1.20.1.jar"
+  },
+  {
+    "name": "Essential Mod",
+    "url": "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods/Essential_1-5-3_forge_1-20-1.jar"
+  }
+]
