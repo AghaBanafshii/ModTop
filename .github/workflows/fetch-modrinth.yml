@@ -1,0 +1,32 @@
+name: Fetch Top 50 Modrinth Mods
+
+on:
+  schedule:
+    - cron: "0 6 * * *"      # هر روز ساعت ۶ صبح UTC
+  workflow_dispatch:          # اجرای دستی
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Modrinth top 50
+        run: python scripts/fetch_mods.py
+
+      - name: Commit data.json
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "📦 به‌روزرسانی ۵۰ مود برتر Modrinth"
+          file_pattern: "down/data.json"
+          commit_user_name: "Modrinth"
+          commit_user_email: "modrinth@users.noreply.github.com"
