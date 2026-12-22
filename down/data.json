@@ -420,7 +420,8 @@
       "26.4.1-rc-3",
       "26.4.1-rc-4",
       "26w14a"
-    ]
+    ],
+    "jar_file": "fabric-api-0.119.4+1.21.4.jar"
   },
   {
     "title": "Sodium",
@@ -482,7 +483,8 @@
       "26.4",
       "26.4-rc-2",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "sodium-neoforge-0.6.13+mc1.21.4.jar"
   },
   {
     "title": "Iris Shaders",
@@ -538,7 +540,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "iris-neoforge-1.8.8+mc1.21.4.jar"
   },
   {
     "title": "Entity Culling",
@@ -605,7 +608,8 @@
       "26.4",
       "26.4.1",
       "b1.7.3"
-    ]
+    ],
+    "jar_file": "entityculling-neoforge-1.12.3-mc1.21.4.jar"
   },
   {
     "title": "Cloth Config API",
@@ -683,7 +687,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "cloth-config-17.0.144-neoforge.jar"
   },
   {
     "title": "FerriteCore",
@@ -738,7 +743,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "ferritecore-7.1.3-fabric.jar"
   },
   {
     "title": "Mod Menu",
@@ -943,7 +949,8 @@
       "26.4-snapshot-8",
       "26.4-snapshot-9",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "modmenu-13.0.4.jar"
   },
   {
     "title": "Lithium",
@@ -1001,7 +1008,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "lithium-neoforge-0.15.3+mc1.21.4.jar"
   },
   {
     "title": "ImmediatelyFast",
@@ -1052,7 +1060,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "ImmediatelyFast-Forge-1.8.8+1.21.4.jar"
   },
   {
     "title": "YetAnotherConfigLib (YACL)",
@@ -1121,7 +1130,8 @@
       "26.4-snapshot-2",
       "26.4-snapshot-3",
       "26.4-snapshot-7"
-    ]
+    ],
+    "jar_file": "yet_another_config_lib_v3-3.8.2+1.21.4-neoforge.jar"
   },
   {
     "title": "Fabric Language Kotlin",
@@ -1377,7 +1387,8 @@
       "26.4",
       "26.4.1",
       "3D-Shareware-v1.34"
-    ]
+    ],
+    "jar_file": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar"
   },
   {
     "title": "Xaero's Minimap",
@@ -1443,7 +1454,8 @@
       "26.3-rc-3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "xaerominimap-fabric-1.21.4-26.5.0.jar"
   },
   {
     "title": "[ETF] Entity Texture Features",
@@ -1517,7 +1529,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "entity_texture_features-7.2.11-1.21.4-neoforge.jar"
   },
   {
     "title": "VeinMiner",
@@ -1581,7 +1594,8 @@
       "26.2",
       "26.3",
       "26.4"
-    ]
+    ],
+    "jar_file": "veinminer-paper-2.6.0.jar"
   },
   {
     "title": "Architectury API",
@@ -1665,7 +1679,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "architectury-15.0.3-neoforge.jar"
   },
   {
     "title": "Sodium Extra",
@@ -1726,7 +1741,8 @@
       "26.4",
       "26.4-rc-2",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "sodium-extra-neoforge-0.6.1+mc1.21.4.jar"
   },
   {
     "title": "[EMF] Entity Model Features",
@@ -1789,7 +1805,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "entity_model_features-3.3.17-1.21.4-neoforge.jar"
   },
   {
     "title": "Xaero's World Map",
@@ -1855,7 +1872,8 @@
       "26.3-rc-3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "xaeroworldmap-forge-1.21.4-1.46.0.jar"
   },
   {
     "title": "AppleSkin",
@@ -1919,7 +1937,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "appleskin-neoforge-mc1.21.3-3.0.8.jar"
   },
   {
     "title": "Not Enough Animations",
@@ -1974,7 +1993,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "notenoughanimations-neoforge-1.12.8-mc1.21.4.jar"
   },
   {
     "title": "Reese's Sodium Options",
@@ -2037,7 +2057,8 @@
       "26.4",
       "26.4-rc-2",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "reeses-sodium-options-neoforge-1.8.3+mc1.21.4.jar"
   },
   {
     "title": "Just Enough Items (JEI)",
@@ -2109,7 +2130,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "jei-1.21.4-neoforge-20.0.0.4.jar"
   },
   {
     "title": "3D Skin Layers",
@@ -2168,7 +2190,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "skinlayers3d-neoforge-1.12.0-mc1.21.4.jar"
   },
   {
     "title": "ModernFix",
@@ -2217,7 +2240,8 @@
       "24w14a",
       "26.1",
       "26.1.2"
-    ]
+    ],
+    "jar_file": "modernfix-neoforge-5.20.3+mc1.21.4.jar"
   },
   {
     "title": "VeinMiner Hotkey",
@@ -2257,7 +2281,8 @@
       "26.2",
       "26.3",
       "26.4"
-    ]
+    ],
+    "jar_file": "veinminer-client-2.4.2.jar"
   },
   {
     "title": "Continuity",
@@ -2310,7 +2335,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "continuity-3.0.0+1.21.4.jar"
   },
   {
     "title": "Geckolib",
@@ -2367,7 +2393,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "geckolib-neoforge-1.21.4-4.8.5.jar"
   },
   {
     "title": "Text Placeholder API",
@@ -2440,7 +2467,8 @@
       "26.4-rc-1",
       "26.4.1",
       "26w14a"
-    ]
+    ],
+    "jar_file": "placeholder-api-2.5.2+1.21.3.jar"
   },
   {
     "title": "Simple Voice Chat",
@@ -2752,7 +2780,8 @@
       "26.4-snapshot-8",
       "26.4.1",
       "26w14a"
-    ]
+    ],
+    "jar_file": "voicechat-bukkit-2.6.28.jar"
   },
   {
     "title": "More Culling",
@@ -2837,7 +2866,8 @@
       "26.2",
       "26.3",
       "26.4"
-    ]
+    ],
+    "jar_file": "moreculling-fabric-1.21.4-1.2.10.jar"
   },
   {
     "title": "Jade 🔍",
@@ -2937,7 +2967,8 @@
       "26.4-rc-2",
       "26.4.1",
       "26w14a"
-    ]
+    ],
+    "jar_file": "Jade-1.21.4-NeoForge-17.3.0.jar"
   },
   {
     "title": "Zoomify (Zoom)",
@@ -2989,7 +3020,8 @@
       "26.3",
       "26.4",
       "26.4-snapshot-1"
-    ]
+    ],
+    "jar_file": "zoomify-2.15.2+1.21.5.jar"
   },
   {
     "title": "Dynamic FPS",
@@ -3202,7 +3234,8 @@
       "26.4",
       "26.4.1",
       "26w14a"
-    ]
+    ],
+    "jar_file": "dynamic-fps-3.11.8+minecraft-1.21.2-quilt.jar"
   },
   {
     "title": "Forge Config API Port",
@@ -3259,7 +3292,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "ForgeConfigAPIPort-v21.4.3-1.21.4-NeoForge.jar"
   },
   {
     "title": "Collective",
@@ -3309,7 +3343,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "collective-1.21.4-8.3.jar"
   },
   {
     "title": "FancyMenu",
@@ -3361,7 +3396,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "fancymenu_neoforge_3.7.1_MC_1.21.4.jar"
   },
   {
     "title": "Puzzles Lib",
@@ -3406,7 +3442,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "PuzzlesLib-v21.4.14-1.21.4-Fabric.jar"
   },
   {
     "title": "Konkrete",
@@ -3460,7 +3497,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "konkrete_forge_1.9.10_MC_1.21.4.jar"
   },
   {
     "title": "Mouse Tweaks",
@@ -3518,7 +3556,8 @@
       "26.4",
       "26.4.1",
       "b1.7.3"
-    ]
+    ],
+    "jar_file": "MouseTweaks-fabric-mc1.21.3-2.27.jar"
   },
   {
     "title": "Balm",
@@ -3568,7 +3607,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "balm-neoforge-1.21.4-21.4.42.jar"
   },
   {
     "title": "LambDynamicLights - Dynamic Lights",
@@ -3660,7 +3700,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "lambdynamiclights-4.1.3+1.21.4.jar"
   },
   {
     "title": "No Chat Reports",
@@ -3719,7 +3760,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "NoChatReports-NEOFORGE-1.21.4-v2.11.0.jar"
   },
   {
     "title": "Sound Physics Remastered",
@@ -3768,7 +3810,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "sound-physics-remastered-fabric-1.21.4-1.5.1.jar"
   },
   {
     "title": "CreativeCore",
@@ -3815,7 +3858,8 @@
       "26.2",
       "26.3",
       "26.4"
-    ]
+    ],
+    "jar_file": "CreativeCore_FABRIC_v2.12.35_mc1.21.4.jar"
   },
   {
     "title": "Kotlin for Forge",
@@ -3881,7 +3925,8 @@
       "26.2",
       "26.3",
       "26.4"
-    ]
+    ],
+    "jar_file": "kotlinforforge-5.13.0-all.jar"
   },
   {
     "title": "Chat Heads",
@@ -3941,7 +3986,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "chat_heads-0.15.6-fabric-1.21.4.jar"
   },
   {
     "title": "Melody",
@@ -3983,7 +4029,8 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "melody_neoforge_1.0.10_MC_1.21.jar"
   },
   {
     "title": "oωo (owo-lib)",
@@ -4036,7 +4083,8 @@
       "26.1.1",
       "26.1.2",
       "26.2"
-    ]
+    ],
+    "jar_file": "owo-lib-neoforge-0.12.19-beta.2+1.21.4.jar"
   },
   {
     "title": "BadOptimizations",
@@ -4084,7 +4132,8 @@
       "26.4",
       "26.4-pre-2",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "BadOptimizations-3.0.1-1.20.6-1.21.8.jar"
   },
   {
     "title": "Essential Mod",
@@ -4140,6 +4189,7 @@
       "26.3",
       "26.4",
       "26.4.1"
-    ]
+    ],
+    "jar_file": "Essential_1-5-3_neoforge_1-21-4.jar"
   }
 ]

@@ -5,9 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>۵۰ مود برتر Modrinth</title>
   <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('https://mirror.wbweb.ir/npm/vazirmatn@33.0.3/fonts/ttf/Vazirmatn-Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('https://mirror.wbweb.ir/npm/vazirmatn@33.0.3/fonts/ttf/Vazirmatn-Bold.ttf') format('truetype');
+      font-weight: bold;
+      font-display: swap;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
       background: #0d0418;
       color: #f0e6ff;
       padding: 24px;
@@ -35,6 +47,16 @@
     .meta span { display: flex; align-items: center; gap: 4px; }
     .rank { font-size: 11px; color: #ff6ec7; font-weight: bold; }
     .icon { width: 32px; height: 32px; border-radius: 6px; float: left; margin-left: 10px; }
+    .jar {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #2ecc71;
+      background: #0d0418;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #2d1b4e;
+    }
   </style>
 </head>
 <body>
@@ -60,6 +82,7 @@
               <span>❤ ${(m.follows || 0).toLocaleString()}</span>
               <span>👤 ${m.author || '?'}</span>
             </div>
+            ${m.jar_file ? `<div class="jar">📦 ${m.jar_file}</div>` : ''}
           `;
           grid.appendChild(card);
         });
