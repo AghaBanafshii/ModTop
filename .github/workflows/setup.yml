@@ -26,7 +26,7 @@ jobs:
 
       - name: Create project files
         run: |
-          mkdir -p scripts downloads/mods
+          mkdir -p scripts lauchermod/mods
 
           cat > scripts/fetch_mods.py << 'PYEOF'
           #!/usr/bin/env python3
@@ -36,10 +36,11 @@ jobs:
           from pathlib import Path
 
           API = "https://api.modrinth.com/v2"
-          OUT = Path("downloads/data.json")
-          MODS_DIR = Path("downloads/mods")
+          OUT = Path("lauchermod/data.json")
+          MODS_DIR = Path("lauchermod/mods")
           MC_VERSION = "1.20.1"
-          RAW_BASE = "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods"
+          LOADER = "fabric"   # ← فقط fabric
+          RAW_BASE = "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/lauchermod/mods"
 
           def fetch_json(url, timeout=30):
               req = urllib.request.Request(
@@ -68,7 +69,11 @@ jobs:
           def download_mod_jar(project_id, mods_dir):
               try:
                   versions = fetch_json(f"{API}/project/{project_id}/version")
-                  matched = [v for v in versions if MC_VERSION in v.get("game_versions", [])]
+                  matched = [
+                      v for v in versions
+                      if MC_VERSION in v.get("game_versions", [])
+                      and LOADER in [l.lower() for l in v.get("loaders", [])]
+                  ]
                   if not matched:
                       return None
                   chosen = matched[0]
@@ -86,7 +91,7 @@ jobs:
               params = urllib.parse.urlencode({
                   "limit": limit,
                   "index": "downloads",
-                  "facets": '[["project_type:mod"]]'
+                  "facets": '[["project_type:mod"],["categories:fabric"]]'
               })
               data = fetch_json(f"{API}/search?{params}")
 
@@ -112,13 +117,13 @@ jobs:
               fetch_top_mods(50)
           PYEOF
 
-          cat > downloads/index.html << 'HTMLEOF'
+          cat > lauchermod/index.html << 'HTMLEOF'
           <!DOCTYPE html>
           <html lang="fa" dir="rtl">
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>مودهای برتر Modrinth (1.20.1)</title>
+            <title>مودهای برتر Fabric 1.20.1</title>
             <style>
               @font-face {
                 font-family: 'Vazirmatn';
@@ -171,7 +176,7 @@ jobs:
             </style>
           </head>
           <body>
-            <h1>✦ مودهای برتر Modrinth (1.20.1) ✦</h1>
+            <h1>✦ مودهای برتر Fabric 1.20.1 ✦</h1>
             <p class="sub">دانلود مستقیم از GitHub • به‌روزرسانی خودکار</p>
             <div class="grid" id="grid"></div>
 
@@ -207,8 +212,8 @@ jobs:
       - name: Commit all files
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "📦 ساخت پروژه و دانلود ۵۰ مود برتر Modrinth"
-          file_pattern: "scripts/fetch_mods.py downloads/index.html downloads/data.json downloads/mods/*.jar"
+          commit_message: "📦 ساخت پروژه و دانلود ۵۰ مود برتر Fabric 1.20.1"
+          file_pattern: "scripts/fetch_mods.py lauchermod/index.html lauchermod/data.json lauchermod/mods/*.jar"
           commit_user_name: "AghaBanafshiBot"
           commit_user_email: "bot@users.noreply.github.com"
 
@@ -218,7 +223,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: downloads
+          path: lauchermod
 
       - name: Deploy to GitHub Pages
         id: deployment
