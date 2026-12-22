@@ -5,10 +5,11 @@ import urllib.parse
 from pathlib import Path
 
 API = "https://api.modrinth.com/v2"
-OUT = Path("downloads/data.json")
-MODS_DIR = Path("downloads/mods")
+OUT = Path("lauchermod/data.json")
+MODS_DIR = Path("lauchermod/mods")
 MC_VERSION = "1.20.1"
-RAW_BASE = "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods"
+LOADER = "fabric"   # ← فقط fabric
+RAW_BASE = "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/lauchermod/mods"
 
 def fetch_json(url, timeout=30):
     req = urllib.request.Request(
@@ -37,7 +38,11 @@ def download_file(url, dest, timeout=120):
 def download_mod_jar(project_id, mods_dir):
     try:
         versions = fetch_json(f"{API}/project/{project_id}/version")
-        matched = [v for v in versions if MC_VERSION in v.get("game_versions", [])]
+        matched = [
+            v for v in versions
+            if MC_VERSION in v.get("game_versions", [])
+            and LOADER in [l.lower() for l in v.get("loaders", [])]
+        ]
         if not matched:
             return None
         chosen = matched[0]
@@ -55,7 +60,7 @@ def fetch_top_mods(limit=50):
     params = urllib.parse.urlencode({
         "limit": limit,
         "index": "downloads",
-        "facets": '[["project_type:mod"]]'
+        "facets": '[["project_type:mod"],["categories:fabric"]]'
     })
     data = fetch_json(f"{API}/search?{params}")
 

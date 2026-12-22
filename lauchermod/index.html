@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مودهای برتر Fabric 1.20.1</title>
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('https://mirror.wbweb.ir/npm/vazirmatn@33.0.3/fonts/ttf/Vazirmatn-Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('https://mirror.wbweb.ir/npm/vazirmatn@33.0.3/fonts/ttf/Vazirmatn-Bold.ttf') format('truetype');
+      font-weight: bold;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      background: #0d0418;
+      color: #f0e6ff;
+      padding: 24px;
+    }
+    h1 { text-align: center; color: #d89cff; margin-bottom: 8px; }
+    .sub { text-align: center; color: #b8a7d9; margin-bottom: 24px; font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1a0b2e;
+      border: 1px solid #2d1b4e;
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color .2s;
+    }
+    .card:hover { border-color: #b44dff; }
+    .card h3 { color: #d89cff; font-size: 15px; margin-bottom: 10px; }
+    .download {
+      display: inline-block;
+      background: #2ecc71;
+      color: #0d0418;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .download:hover { background: #27ae60; }
+  </style>
+</head>
+<body>
+  <h1>✦ مودهای برتر Fabric 1.20.1 ✦</h1>
+  <p class="sub">دانلود مستقیم از GitHub • به‌روزرسانی خودکار</p>
+  <div class="grid" id="grid"></div>
+
+  <script>
+    fetch('data.json')
+      .then(r => r.json())
+      .then(mods => {
+        const grid = document.getElementById('grid');
+        mods.forEach((m) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <h3>${m.name}</h3>
+            <a class="download" href="${m.url}" download>⬇ دانلود</a>
+          `;
+          grid.appendChild(card);
+        });
+      })
+      .catch(e => {
+        document.getElementById('grid').innerHTML =
+          '<p style="color:#ff6ec7;text-align:center">خطا در بارگذاری داده</p>';
+      });
+  </script>
+</body>
+</html>
