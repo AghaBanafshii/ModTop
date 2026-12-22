@@ -26,7 +26,7 @@ jobs:
 
       - name: Create project files
         run: |
-          mkdir -p scripts down/mods
+          mkdir -p scripts downloads/mods
 
           cat > scripts/fetch_mods.py << 'PYEOF'
           #!/usr/bin/env python3
@@ -36,9 +36,10 @@ jobs:
           from pathlib import Path
 
           API = "https://api.modrinth.com/v2"
-          OUT = Path("down/data.json")
-          MODS_DIR = Path("down/mods")
-          MC_VERSION = "1.21.4"   # ← نسخه ماینکرفت مورد نظر
+          OUT = Path("downloads/data.json")
+          MODS_DIR = Path("downloads/mods")
+          MC_VERSION = "1.20.1"
+          RAW_BASE = "https://raw.githubusercontent.com/AghaBanafshii/ModTop/main/downloads/mods"
 
           def fetch_json(url, timeout=30):
               req = urllib.request.Request(
@@ -65,7 +66,6 @@ jobs:
               return dest
 
           def download_mod_jar(project_id, mods_dir):
-              """دانلود آخرین نسخه سازگار مود به صورت .jar"""
               try:
                   versions = fetch_json(f"{API}/project/{project_id}/version")
                   matched = [v for v in versions if MC_VERSION in v.get("game_versions", [])]
@@ -92,26 +92,17 @@ jobs:
 
               mods = []
               for hit in data.get("hits", []):
-                  mod = {
-                      "title": hit.get("title", ""),
-                      "description": hit.get("description", ""),
-                      "slug": hit.get("slug", ""),
-                      "downloads": hit.get("downloads", 0),
-                      "follows": hit.get("follows", 0),
-                      "icon_url": hit.get("icon_url", ""),
-                      "project_id": hit.get("project_id", ""),
-                      "author": hit.get("author", ""),
-                      "categories": hit.get("categories", []),
-                      "versions": hit.get("versions", []),
-                      "jar_file": None,
-                  }
-                  jar = download_mod_jar(mod["project_id"], MODS_DIR)
+                  title = hit.get("title", "")
+                  project_id = hit.get("project_id", "")
+                  jar = download_mod_jar(project_id, MODS_DIR)
                   if jar:
-                      mod["jar_file"] = jar
-                      print(f"✅ {mod['title']} → {jar}")
+                      mods.append({
+                          "name": title,
+                          "url": f"{RAW_BASE}/{jar}",
+                      })
+                      print(f"✅ {title} → {jar}")
                   else:
-                      print(f"⚠️ {mod['title']} → jar پیدا نشد")
-                  mods.append(mod)
+                      print(f"⚠️ {title} → jar پیدا نشد")
 
               OUT.parent.mkdir(parents=True, exist_ok=True)
               OUT.write_text(json.dumps(mods, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -121,13 +112,13 @@ jobs:
               fetch_top_mods(50)
           PYEOF
 
-          cat > down/index.html << 'HTMLEOF'
+          cat > downloads/index.html << 'HTMLEOF'
           <!DOCTYPE html>
           <html lang="fa" dir="rtl">
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>۵۰ مود برتر Modrinth</title>
+            <title>مودهای برتر Modrinth (1.20.1)</title>
             <style>
               @font-face {
                 font-family: 'Vazirmatn';
@@ -165,27 +156,23 @@ jobs:
                 transition: border-color .2s;
               }
               .card:hover { border-color: #b44dff; }
-              .card h3 { color: #d89cff; font-size: 15px; margin-bottom: 6px; }
-              .card p { color: #b8a7d9; font-size: 12px; line-height: 1.6; margin-bottom: 10px; }
-              .meta { display: flex; gap: 12px; font-size: 11px; color: #9d4edd; }
-              .meta span { display: flex; align-items: center; gap: 4px; }
-              .rank { font-size: 11px; color: #ff6ec7; font-weight: bold; }
-              .icon { width: 32px; height: 32px; border-radius: 6px; float: left; margin-left: 10px; }
-              .jar {
+              .card h3 { color: #d89cff; font-size: 15px; margin-bottom: 10px; }
+              .download {
                 display: inline-block;
-                margin-top: 8px;
-                font-size: 11px;
-                color: #2ecc71;
-                background: #0d0418;
-                padding: 3px 8px;
+                background: #2ecc71;
+                color: #0d0418;
+                padding: 6px 12px;
                 border-radius: 6px;
-                border: 1px solid #2d1b4e;
+                text-decoration: none;
+                font-size: 12px;
+                font-weight: bold;
               }
+              .download:hover { background: #27ae60; }
             </style>
           </head>
           <body>
-            <h1>✦ ۵۰ مود برتر Modrinth ✦</h1>
-            <p class="sub">بر اساس تعداد دانلود • به‌روزرسانی خودکار با GitHub Actions</p>
+            <h1>✦ مودهای برتر Modrinth (1.20.1) ✦</h1>
+            <p class="sub">دانلود مستقیم از GitHub • به‌روزرسانی خودکار</p>
             <div class="grid" id="grid"></div>
 
             <script>
@@ -193,20 +180,12 @@ jobs:
                 .then(r => r.json())
                 .then(mods => {
                   const grid = document.getElementById('grid');
-                  mods.forEach((m, i) => {
+                  mods.forEach((m) => {
                     const card = document.createElement('div');
                     card.className = 'card';
                     card.innerHTML = `
-                      ${m.icon_url ? `<img class="icon" src="${m.icon_url}" alt="">` : ''}
-                      <span class="rank">#${i + 1}</span>
-                      <h3>${m.title}</h3>
-                      <p>${(m.description || '').slice(0, 100)}</p>
-                      <div class="meta">
-                        <span>⬇ ${(m.downloads || 0).toLocaleString()}</span>
-                        <span>❤ ${(m.follows || 0).toLocaleString()}</span>
-                        <span>👤 ${m.author || '?'}</span>
-                      </div>
-                      ${m.jar_file ? `<div class="jar">📦 ${m.jar_file}</div>` : ''}
+                      <h3>${m.name}</h3>
+                      <a class="download" href="${m.url}" download>⬇ دانلود</a>
                     `;
                     grid.appendChild(card);
                   });
@@ -229,7 +208,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "📦 ساخت پروژه و دانلود ۵۰ مود برتر Modrinth"
-          file_pattern: "scripts/fetch_mods.py down/index.html down/data.json down/mods/*.jar"
+          file_pattern: "scripts/fetch_mods.py downloads/index.html downloads/data.json downloads/mods/*.jar"
           commit_user_name: "AghaBanafshiBot"
           commit_user_email: "bot@users.noreply.github.com"
 
@@ -239,7 +218,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: down
+          path: downloads
 
       - name: Deploy to GitHub Pages
         id: deployment
